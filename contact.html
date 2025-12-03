@@ -1,0 +1,77 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+    content="width=device-width,
+    initial-scale-1, shrink to fit=no">
+    <title>Final project</title>
+    <link href="css/styles.css" rel="stylesheet" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Buenard:wght@400..700&family=Cabin:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="img/Cognitive-Flex.png" alt="Rat and Brain representing cognitive flexibility"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="people.html">People</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Contact</h1>
+        <h2>We are always looking for more passionate and excited researchers!</h2>
+        <div class="form">
+            <div class="container">
+                <form id="contact-form">
+                    <h3 class="form-title">If you are interested in working in the Robinson Lab as an undergraduate research assistant, fill out this form and we will be in contact with you for next steps!</h3>
+ 
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required />
+ 
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required />
+
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+ 
+                    <button class="submit-button" type="submit">SUBMIT</button>
+                    <p id="form-message"></p>
+                </form>
+            </div>
+        </div>
+        <h3 class="inquiry">For all other inquiries, including graduate and post-doctoral research positions, email us as <a class="email-link" href="mailto:email@email.com">email@email.com</a></h3>
+        <h3 class="inquiry">Thank you for contacting us!</h3>
+    </main>
+    <footer>
+        <div class="footer-left"><p>The Robinson Lab</p></div>
+        <div class="footer-right"><p>Please direct any inquiries to email@email.com</p></div>
+    </footer>
+    <script>
+        const form = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwloJNfFkTvI94f5gahUcSdla9n6tFcbLrxGKhKJTTWk0EHfdJzk8QOzFQhQzq6ELQ4/exec';
+ 
+        form.addEventListener('submit', e => {
+        e.preventDefault();
+        formMessage.textContent = 'Sending...';
+ 
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                formMessage.textContent = 'Message sent successfully!';
+                form.reset();
+            setTimeout(() => { formMessage.textContent = ''; }, 5000);
+            })
+            .catch(error => {
+                formMessage.textContent = 'Oops! Something went wrong.';
+                 console.error('Error!', error.message);
+            });
+        });
+    </script>
+</body>
+</html>

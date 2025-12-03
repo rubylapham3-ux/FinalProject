@@ -1,0 +1,255 @@
+body {
+    font-family: "Buenard", serif;
+    color:#2d3a3a;
+}
+header {
+    background-color: #cbe896;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    margin:-10px;
+}
+.logo img {
+    height:150px;
+}
+nav {
+    margin:15px;
+}
+nav ul {
+    list-style-type: none;
+    text-align:right;
+}
+nav li {
+    margin:5px;
+}
+nav li a {
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: #2d3a3a;
+    font-family: "Cabin", sans-serif;
+    padding:2px;
+    border-radius: 5px;
+}
+nav li a:hover, nav li a:focus {
+    background-color:#5d6945;
+    color:white;
+    font-weight: bold;
+}
+h1 {
+    justify-self: center;
+}
+.figure1-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom:20px;
+}
+.figure1 {
+    padding-left:70px;
+    padding-right:70px;
+}
+.citation {
+    font-size:0.8rem;
+}
+.labvaluesdiv {
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #cbe896;
+    border-radius:10px;
+    padding:10px;
+}
+.labvalues {
+    width:100%;
+}
+.labvaluesdiv p {
+    font-size: 1.3rem;
+}
+.button1div {
+    justify-self:center;
+    margin:20px;
+}
+.button1 {
+    text-decoration:none;
+    color:#2d3a3a;
+    background-color:#cbe896;
+    padding:10px;
+    border-radius:5px;
+    margin:20px;
+    font-family: "cabin", sans-serif;
+}
+.button1:hover, .button1:focus {
+    background-color:#ace1fd;
+    transition: background-color 300ms ease-in-out;
+}
+.figure-R1-div {
+    display:flex;
+    flex-direction: column;
+    margin-bottom:20px;
+}
+.figure-R2-div {
+    display:flex;
+    flex-direction: column;
+    margin-bottom:30px;
+}
+.people-div {
+    display:flex;
+    flex-direction: column;
+}
+.person-block {
+    display:grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "title"
+    "picture"
+    "description";
+    margin:15px;
+}
+.person-block h4 {
+    grid-area: title;
+    justify-self: center;
+}
+.person-block img {
+    grid-area: picture;
+    width:50%;
+    justify-self: center;
+}
+.person-block p {
+    grid-area: description;
+    justify-self: center;
+}
+section h3 {
+    text-align: center;
+}
+h2 {
+    text-align: center;
+}
+form {
+    display:grid;
+    gap:7px;
+    background-color:#cbe896;
+    margin:10px;
+    padding:10px;
+    border-radius:5px;
+}
+label {
+    font-family: "cabin", sans-serif;
+}
+input {
+    border-radius: 5px;
+    padding:3px;
+    border-color:#2d3a3a;
+}
+textarea {
+    border-radius: 5px;
+    padding:3px;
+    border-color:#2d3a3a;
+    border-width: 2px;
+}
+.submit-button {
+    margin-top:10px;
+    padding:10px;
+    background-color:#5d6945;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-family:"Cabin", sans-serif;
+}
+.submit-button:hover, .submit-button:focus {
+    background-color:#ace1fd;
+    transition: background-color 300ms ease-in-out;
+    color:black;
+}
+.inquiry {
+    justify-self: center;
+}
+.email-link {
+    color:#5d6945;
+}
+footer {
+    background-color:#ace1fd;
+    display:flex;
+    justify-content: space-between;
+    margin:-10px;
+    margin-top:10px;
+    padding:30px;
+    font-family:"Cabin", sans-serif;
+}
+.footer-left {
+    font-size:1.5rem;
+    font-weight:bold;
+    width:150px;
+}
+.footer-right {
+    width:100px;
+}
+@media screen and (min-width:600px) {
+    nav ul {
+        display:flex;
+        gap:15px;
+        align-items: center;
+        margin-bottom:-20px;
+        margin-top:40px;
+    }
+    .indexmain {
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "title title"
+        "picture lab-values"
+        "thank-you thank-you";
+    }
+    .indexmain h1 {
+        grid-area: title;
+    }
+    .figure1-div {
+        grid-area: picture;
+        min-width:250px;
+    }
+    .labvaluesdiv {
+        grid-area: lab-values;
+        align-self: center;
+    }
+    .thank-you {
+        grid-area: thank-you;
+        justify-self: center;
+    }
+    .researchmain {
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "title title"
+        "R1 R2"
+        "research research"
+        "pub-link pub-link";
+        margin-top: 30px;
+        gap:20px;
+    }
+    .researchmain h1 {
+        grid-area: title;
+    }
+    .figure-R1-div {
+        grid-area: R1;
+        align-self: center;
+    }
+    .figure-R2-div {
+        grid-area: R2;
+    }
+    .research-description {
+        grid-area: research;
+    }
+    .button1div {
+        grid-area: pub-link;
+    }
+    .people-div {
+        flex-direction: row;
+        flex-wrap:wrap;
+        justify-content: space-around;
+    }
+    .person-block {
+        width:300px;
+    }
+    form {
+        margin-left:10%;
+        margin-right:10%;
+    }
+}
